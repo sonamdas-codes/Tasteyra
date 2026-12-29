@@ -1,0 +1,11 @@
+{
+    "model": "Logistic Regression",
+    "threshold": 0.6000000000000001,
+    "exact_match_accuracy": 0.25510738606600314,
+    "precision": 0.5003972983710767,
+    "recall": 0.6678154825026511,
+    "micro_f1": 0.5721099250511015,
+    "macro_f1": 0.494528386175441,
+    "hamming_loss": 0.05981237201771513,
+    "supported_cuisines": 33
+}

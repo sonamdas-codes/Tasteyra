@@ -1,0 +1,8 @@
+{
+    "model": "Optimized Random Forest",
+    "mae": 0.3098740004466422,
+    "rmse": 0.39903618731401935,
+    "r2": 0.48516031344216903,
+    "training_records": 5922,
+    "testing_records": 1481
+}

@@ -1,4 +1,4 @@
-# Table Theory — Restaurant Intelligence Platform
+# Tasteyra — Restaurant Intelligence Platform
 
 An explainable, machine learning-powered restaurant intelligence
 platform combining personalized discovery, predictive analytics,
@@ -9,7 +9,7 @@ project with Cognifyz IT Solutions.
 
 ## Project Overview
 
-Table Theory transforms restaurant data into actionable insights
+Tasteyra transforms restaurant data into actionable insights
 through trained machine learning models, an interactive analytics
 workspace and a cinematic React interface.
 

@@ -1,0 +1,40 @@
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Node and frontend
+node_modules/
+dist/
+/package.json
+/package-lock.json
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# System and generated archives
+.DS_Store
+*.log
+*.zip
+
+.venv/
+.pytest_cache/
+
+/screenshots/silver/
+/screenshots/supper/
+/screenshots/workspace.png
+
+/screenshots/restored/
+
+# Internship dataset and model artifacts
+/data/
+/models/
+
+/reports/
+
+# Local screenshots
+/screenshots/

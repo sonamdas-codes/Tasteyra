@@ -200,8 +200,10 @@ export default function LocationAnalytics() {
 
               <div className="map-filters">
                 <select
-                  aria-label="Select city"
-                  value={selectedIndex}
+  id="analytics-city"
+  name="analytics-city"
+  aria-label="Select city"
+  value={selectedIndex}
                   onChange={(event) => {
   setLocations([])
   setTotalLocations(0)
@@ -218,8 +220,10 @@ export default function LocationAnalytics() {
                 </select>
 
                 <select
-                  aria-label="Maximum map points"
-                  value={limit}
+  id="analytics-map-limit"
+  name="analytics-map-limit"
+  aria-label="Maximum map points"
+  value={limit}
                   onChange={(event) => {
   setLocations([])
   setTotalLocations(0)

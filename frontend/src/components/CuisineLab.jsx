@@ -113,6 +113,8 @@ export default function CuisineLab({ motionToggle }) {
               <span>Restaurant name</span>
 
               <input
+              id="cuisine-restaurant-name"
+name="restaurant_name"
                 type="text"
                 value={name}
                 placeholder="Enter restaurant name"
@@ -125,6 +127,8 @@ export default function CuisineLab({ motionToggle }) {
               <span>Restaurant location</span>
 
               <select
+              id="cuisine-restaurant-location"
+name="restaurant_location"
                 value={locationIndex}
                 onChange={(event) => {
                   setLocationIndex(event.target.value)
@@ -147,6 +151,8 @@ export default function CuisineLab({ motionToggle }) {
                 <span>Average cost for two</span>
 
                 <input
+                id="cuisine-average-cost"
+name="average_cost"
                   type="number"
                   min="0"
                   step="any"
@@ -164,6 +170,8 @@ export default function CuisineLab({ motionToggle }) {
                 <span>Price range</span>
 
                 <select
+                id="cuisine-price-range"
+name="price_range"
                   value={priceRange}
                   onChange={(event) =>
                     setPriceRange(event.target.value)
@@ -182,6 +190,8 @@ export default function CuisineLab({ motionToggle }) {
                 <span>Table booking</span>
 
                 <select
+                id="cuisine-table-booking"
+name="table_booking"
                   value={booking}
                   onChange={(event) =>
                     setBooking(event.target.value)
@@ -196,6 +206,8 @@ export default function CuisineLab({ motionToggle }) {
                 <span>Online delivery</span>
 
                 <select
+                id="cuisine-online-delivery"
+name="online_delivery"
                   value={delivery}
                   onChange={(event) =>
                     setDelivery(event.target.value)

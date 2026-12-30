@@ -423,9 +423,11 @@ export default function DiningAtlas() {
         marginTop: '20px',
       }}>
         <select
-          aria-label="Select country"
-          style={selectStyle}
-          value={country}
+  id="atlas-country"
+  name="atlas-country"
+  aria-label="Select country"
+  style={selectStyle}
+  value={country}
           onChange={e => {
             resetInteraction()
             setPlaces(null)
@@ -442,6 +444,8 @@ export default function DiningAtlas() {
         </select>
 
         <select
+        id="atlas-city"
+name="atlas-city"
           aria-label="Select city"
           style={selectStyle}
           value={city}

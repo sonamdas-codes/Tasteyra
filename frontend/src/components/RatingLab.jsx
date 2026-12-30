@@ -141,8 +141,10 @@ export default function RatingLab() {
             <label className="field">
               <span>Restaurant location</span>
 
-              <select
-                value={locationIndex}
+             <select
+  id="rating-location"
+  name="rating-location"
+  value={locationIndex}
                 onChange={(event) => {
                   setLocationIndex(event.target.value)
                   setCost('')
@@ -162,8 +164,10 @@ export default function RatingLab() {
             <label className="field">
               <span>Cuisines</span>
 
-              <select
-                value=""
+             <select
+  id="rating-cuisines"
+  name="rating-cuisines"
+  value=""
                 onChange={(event) =>
                   addCuisine(event.target.value)
                 }
@@ -207,6 +211,8 @@ export default function RatingLab() {
                 <span>Average cost for two</span>
 
                 <input
+  id="rating-average-cost"
+  name="rating-average-cost"
                   type="number"
                   min="0"
                   step="any"
@@ -223,7 +229,10 @@ export default function RatingLab() {
               <label className="field">
                 <span>Price range</span>
 
+                \
                 <select
+  id="rating-price-range"
+  name="rating-price-range"
                   value={priceRange}
                   onChange={(event) =>
                     setPriceRange(event.target.value)
@@ -242,7 +251,9 @@ export default function RatingLab() {
                 <span>Table booking</span>
 
                 <select
-                  value={booking}
+  id="rating-booking"
+  name="rating-booking"
+  value={booking}
                   onChange={(event) =>
                     setBooking(event.target.value)
                   }
@@ -256,6 +267,8 @@ export default function RatingLab() {
                 <span>Online delivery</span>
 
                 <select
+                id="rating-online-delivery"
+name="rating-online-delivery"
                   value={delivery}
                   onChange={(event) =>
                     setDelivery(event.target.value)

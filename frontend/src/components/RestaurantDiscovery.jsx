@@ -175,7 +175,7 @@ export default function RestaurantDiscovery({ searchTarget, motionToggle }) {
           <button aria-label="Next cuisine" onClick={() => setFirst((first + 1) % featured.length)}><ArrowRight size={18} /></button>
         </div>
         <label className="gallery-city">Find restaurants in
-          <select value={quickCity} onChange={event => setQuickCity(event.target.value)} disabled={!options || loading}>
+         <select id="gallery-city" name="gallery-city"value={quickCity} onChange={event => setQuickCity(event.target.value)} disabled={!options || loading}>
             <option value="">Choose city</option>
             {options?.locations.map((item, index) =>
               <option key={index} value={index}>{item.city}</option>
@@ -207,8 +207,9 @@ export default function RestaurantDiscovery({ searchTarget, motionToggle }) {
             <label className="field">
               <span>City</span>
 
-              <select
-                value={locationIndex}
+             <select
+  id="discovery-city"
+  name="discovery-city"
                 onChange={(event) => {
                   setLocationIndex(event.target.value)
                   setBudget('')
@@ -228,8 +229,11 @@ export default function RestaurantDiscovery({ searchTarget, motionToggle }) {
             <label className="field">
               <span>Preferred cuisines</span>
 
-              <select
-                value=""
+             <select
+             id="discovery-cuisines"
+             name="discovery-cuisines"
+             value=""
+                
                 disabled={cuisines.length >= 15}
                 onChange={(event) => {
                   const value = event.target.value
@@ -248,8 +252,12 @@ export default function RestaurantDiscovery({ searchTarget, motionToggle }) {
                       {item}
                     </option>
                   ))}
-              </select>
-            </label>
+                  
+</select>
+</label>
+
+
+            
 
             <div className="cuisine-chips">
               {cuisines.map((item) => (
@@ -274,6 +282,8 @@ export default function RestaurantDiscovery({ searchTarget, motionToggle }) {
               <span>Maximum budget for two</span>
 
               <input
+  id="discovery-budget"
+  name="discovery-budget"
                 type="number"
                 min="0"
                 step="any"
@@ -289,6 +299,8 @@ export default function RestaurantDiscovery({ searchTarget, motionToggle }) {
               <span>Maximum price range</span>
 
               <select
+  id="discovery-price-range"
+  name="discovery-price-range"
                 value={priceRange}
                 onChange={(event) =>
                   setPriceRange(event.target.value)
@@ -305,6 +317,8 @@ export default function RestaurantDiscovery({ searchTarget, motionToggle }) {
               <span>Maximum recommendations</span>
 
               <select
+  id="discovery-max-recommendations"
+  name="discovery-max-recommendations"
                 value={limit}
                 onChange={(event) => setLimit(event.target.value)}
               >

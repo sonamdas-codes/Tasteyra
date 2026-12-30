@@ -1,12 +1,10 @@
 import useScrollReveals from './useScrollReveals'
 import DiningAtlas from './components/DiningAtlas'
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, lazy, Suspense } from 'react'
 import { animate, motion, useInView, useReducedMotion } from 'framer-motion'
 import RatingLab from './components/RatingLab'
 import RestaurantDiscovery from './components/RestaurantDiscovery'
 import CuisineLab from './components/CuisineLab'
-import LocationAnalytics from './components/LocationAnalytics'
-import ModelInsights from './components/ModelInsights'
 import {
   ArrowDown,
   ArrowUpRight,
@@ -16,6 +14,8 @@ import {
 
 import { apiRequest, API_URL } from './lib/api'
 import './App.css'
+const LocationAnalytics = lazy(() => import('./components/LocationAnalytics'))
+const ModelInsights = lazy(() => import('./components/ModelInsights'))
 
 const tools = [
   ['Restaurant Discovery', 'Personalized restaurant discovery based on your cuisine, city and budget.', '/supper/1414235077428-338989a2e8c0.jpg', '#restaurant-discovery'],
@@ -177,8 +177,12 @@ export default function App() {
         </div>
         <DiningAtlas />
       </section>
-      <LocationAnalytics />
-      <ModelInsights />
+      <Suspense fallback={<div>Loading location analytics...</div>}>
+  <LocationAnalytics />
+</Suspense>
+      <Suspense fallback={<div>Loading model insights...</div>}>
+  <ModelInsights />
+</Suspense>
 
       <section className="technology" id="technology">
         <div>

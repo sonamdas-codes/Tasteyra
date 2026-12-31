@@ -18,13 +18,47 @@ const LocationAnalytics = lazy(() => import('./components/LocationAnalytics'))
 const ModelInsights = lazy(() => import('./components/ModelInsights'))
 
 const tools = [
-  ['Restaurant Discovery', 'Personalized restaurant discovery based on your cuisine, city and budget.', '/supper/1414235077428-338989a2e8c0.jpg', '#restaurant-discovery'],
-  ['Rating Intelligence', 'Predict restaurant ratings and understand the factors behind each prediction.', '/supper/1546833999-b9f581a1996d.jpg', '#rating-lab'],
-  ['Cuisine Classification', 'Identify possible cuisine categories with multi-label machine learning.', '/supper/1551024506-0bccd828d307.jpg', '#cuisine-lab'],
-  ['Location Analytics', 'Explore geographic hotspots, restaurant density and city-level insights.', '/supper/1473093295043-cdd812d0e601.jpg', '#location-analytics'],
-  ['Model Insights', 'Compare prediction errors, cuisine scores and the features that influence ratings.', '/dining.jpg', '#model-insights'],
-  ['Technology', 'Explore the tools behind Tasteyra and open the interactive API documentation.', '/supper/hero.jpg', '#technology'],
+  ['Restaurant Discovery', 'Personalized restaurant discovery based on your cuisine, city and budget.', '/supper/1414235077428-338989a2e8c0.webp', '#restaurant-discovery'],
+  ['Rating Intelligence', 'Predict restaurant ratings and understand the factors behind each prediction.', '/supper/1546833999-b9f581a1996d.webp', '#rating-lab'],
+  ['Cuisine Classification', 'Identify possible cuisine categories with multi-label machine learning.', '/supper/1551024506-0bccd828d307.webp', '#cuisine-lab'],
+  ['Location Analytics', 'Explore geographic hotspots, restaurant density and city-level insights.', '/supper/1473093295043-cdd812d0e601.webp', '#location-analytics'],
+  ['Model Insights', 'Compare prediction errors, cuisine scores and the features that influence ratings.', '/dining.webp', '#model-insights'],
+  ['Technology', 'Explore the tools behind Tasteyra and open the interactive API documentation.', '/supper/hero.webp', '#technology'],
 ]
+function DeferredSection({ children, targetId }) {
+  const ref = useRef(null)
+  const visible = useInView(ref, {
+    once: true,
+    margin: '300px',
+  })
+
+  const [requested, setRequested] = useState(
+    () => window.location.hash === `#${targetId}`
+  )
+
+  useEffect(() => {
+    const checkHash = () => {
+      if (window.location.hash === `#${targetId}`) {
+        setRequested(true)
+      }
+    }
+
+    window.addEventListener('hashchange', checkHash)
+    return () =>
+      window.removeEventListener('hashchange', checkHash)
+  }, [targetId])
+
+  return (
+    <div ref={ref}>
+      {visible || requested ? children : (
+        <div
+          id={targetId}
+          style={{ minHeight: '300px' }}
+        />
+      )}
+    </div>
+  )
+}
 
 function Collection() {
   const reduced = useReducedMotion()
@@ -177,12 +211,17 @@ export default function App() {
         </div>
         <DiningAtlas />
       </section>
-      <Suspense fallback={<div>Loading location analytics...</div>}>
-  <LocationAnalytics />
-</Suspense>
-      <Suspense fallback={<div>Loading model insights...</div>}>
-  <ModelInsights />
-</Suspense>
+      <DeferredSection targetId="location-analytics">
+  <Suspense fallback={<div>Loading location analytics...</div>}>
+    <LocationAnalytics />
+  </Suspense>
+</DeferredSection>
+
+<DeferredSection targetId="model-insights">
+  <Suspense fallback={<div>Loading model insights...</div>}>
+    <ModelInsights />
+  </Suspense>
+</DeferredSection>
 
       <section className="technology" id="technology">
         <div>

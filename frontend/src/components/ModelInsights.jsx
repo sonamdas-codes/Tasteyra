@@ -1,4 +1,3 @@
-import { useReducedMotion } from 'framer-motion'
 import { useEffect, useState } from 'react'
 import {
   ResponsiveContainer,
@@ -20,7 +19,6 @@ const percentage = (value) =>
   value == null ? '—' : `${(Number(value) * 100).toFixed(2)}%`
 
 export default function ModelInsights() {
-  const reduced = useReducedMotion()
   const [metrics, setMetrics] = useState(null)
   const [error, setError] = useState('')
 
@@ -55,7 +53,7 @@ export default function ModelInsights() {
       <div className="lab-heading">
         <p className="eyebrow">Model Transparency</p>
 
-        <h2>Intelligence, <em>measured.</em></h2>
+        <h2>Intelligence, measured.</h2>
 
         <p>
           Evaluate the performance, reliability and
@@ -227,7 +225,6 @@ export default function ModelInsights() {
                   />
 
                   <Bar
-                    isAnimationActive={!reduced}
                     dataKey="importance"
                     fill="#7894b2"
                     radius={[0, 5, 5, 0]}

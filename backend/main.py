@@ -20,13 +20,14 @@ app = FastAPI(
     description="Machine Learning-powered Restaurant Intelligence Platform",
     version="1.0.0"
 )
-
 # Frontend connection
 import os
 
 allowed_origins = [
     "http://localhost:5173",
     "http://127.0.0.1:5173",
+    "http://localhost:4173",
+    "http://127.0.0.1:4173",
 ]
 
 frontend_url = os.getenv("FRONTEND_URL")

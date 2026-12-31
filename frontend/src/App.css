@@ -152,7 +152,7 @@ footer { padding-block: 32px; border-top: 1px solid var(--rule); gap: 20px; }
   filter: sepia(.42) saturate(.9);
   background: linear-gradient(180deg, #090604dc, #1b10079c 38%, #160e0994 65%, #0f0c09df),
     linear-gradient(90deg, transparent 55%, #21150844),
-    url('/supper/1517248135467-4c7edcad34c4.jpg') center 58% / cover;
+    url('/supper/1517248135467-4c7edcad34c4.webp') center 58% / cover;
 }
 .hero-content { width: 100%; text-shadow: 0 3px 22px #140c06a6; }
 .hero h1 {
@@ -230,9 +230,9 @@ footer { padding-block: 32px; border-top: 1px solid var(--rule); gap: 20px; }
   .dish img { transition: transform .7s; }
   .tool-card:hover img { transform: scale(1.05); }
   .hero h1 span {
-    animation: letter-rise .85s cubic-bezier(.19,.8,.25,1) backwards;
-    animation-delay: calc(.12s + var(--order) * 75ms);
-  }
+  animation: letter-rise .45s cubic-bezier(.19,.8,.25,1) backwards;
+  animation-delay: calc(var(--order) * 30ms);
+}
   .hero-content .signature { animation-delay: .78s; }
   .kicker::before, .kicker::after { animation: draw-line 1s ease-out backwards; }
   .kicker::before { transform-origin: right; }
@@ -251,7 +251,9 @@ footer { padding-block: 32px; border-top: 1px solid var(--rule); gap: 20px; }
   .quick-search button svg, .tool-link svg { transition: transform .3s; }
   .quick-search button:hover svg { transform: translateX(4px); }
   .tool-card:hover .tool-link svg { transform: translate(3px,-3px); }
-  .hero::before { animation: dining-pan 14s ease-in-out -3s infinite alternate; }
+  .hero::before {
+  animation: dining-pan 14s ease-in-out -3s infinite alternate;
+}
   main[data-paused="true"] .hero::before,
   main[data-paused="true"] .hero::after { animation-play-state: paused; }
 }
@@ -290,7 +292,7 @@ footer { padding-block: 32px; border-top: 1px solid var(--rule); gap: 20px; }
 .gallery-city select { cursor: pointer; background: var(--ink); padding: 6px; max-width: 48%; }
 .plates { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2vw; }
 .plates button { text-align: left; font: 400 26px 'Instrument Serif', Georgia, serif; }
-.plates span { display: block; background: url('/supper/cuisines.jpg') 0 0 / 201% auto; aspect-ratio: 1.5; margin-bottom: 10px; }
+.plates span { display: block; background: url('/supper/cuisines.webp') 0 0 / 201% auto; aspect-ratio: 1.5; margin-bottom: 10px; }
 .plates svg { float: right; margin-top: 10px; }
 .plates button:hover { color: var(--gold); }
 .plates button:disabled { opacity: .65; cursor: default; }
@@ -380,7 +382,7 @@ main .lab-section {
   background:
     linear-gradient(to top, #100e0c 0%, transparent 41%),
     linear-gradient(to left, #100e0c 3%, #100e0cf2 37%, #100e0c80 54%, transparent 75%),
-    url('/supper/hero.jpg') 30% calc(100% - 10vw) / 135% auto no-repeat;
+    url('/supper/hero.webp') 30% calc(100% - 10vw) / 135% auto no-repeat;
   mask-image: linear-gradient(black 55%, transparent);
 }
 main .lab-section .lab-heading { max-width: min(57%, 820px); }
@@ -404,7 +406,7 @@ main .lab-section :is(.empty-result svg, .rating-display) { color: var(--gold); 
   main .lab-section .lab-heading { max-width: 100%; }
   #rating-lab::before {
     height: 390px;
-    background-image: linear-gradient(to right, #100e0c30, #100e0ce6 85%), url('/supper/hero.jpg');
+    background-image: linear-gradient(to right, #100e0c30, #100e0ce6 85%), url('/supper/hero.webp');
     background-size: auto, auto 100%;
     background-position: center, 22% calc(100% - 50px);
     mask-image: linear-gradient(black 5%, #0007 64%, transparent);
@@ -426,7 +428,7 @@ main .lab-section :is(.empty-result svg, .rating-display) { color: var(--gold); 
   right: 0;
   width: min(56%, 950px);
   aspect-ratio: 1.5;
-  background: url('/supper/sections.jpg') var(--photo-position) / 201% auto no-repeat;
+  background: url('/supper/sections.webp') var(--photo-position) / 201% auto no-repeat;
   mask-image: linear-gradient(to right, transparent 0%, black 52%),
               linear-gradient(to bottom, black 42%, transparent 87%);
   mask-composite: intersect;
@@ -481,3 +483,4 @@ main .lab-section .lab-heading h2 { text-wrap: balance; }
   from { transform: scale(1.02); }
   to { transform: translateX(-4%) scale(1.14); }
 }
+
